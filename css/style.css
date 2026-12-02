@@ -1,0 +1,187 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #ffc1d6, #fff0f5);
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    padding: 40px 25px;
+    text-align: center;
+    background: rgba(255,255,255,0.9);
+    border-radius: 25px;
+    box-shadow: 0 15px 45px rgba(180,70,110,0.15);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.heart {
+    font-size: 60px;
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+h1 {
+    color: #d94f83;
+    font-size: 35px;
+    margin-bottom: 15px;
+}
+
+.message {
+    color: #777;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+h2 {
+    color: #a83e69;
+    font-size: 22px;
+    margin-bottom: 30px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+button {
+    border: none;
+    padding: 14px 28px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#yesBtn, .submit-btn {
+    background: #e75480;
+    color: white;
+}
+
+#yesBtn:hover, .submit-btn:hover {
+    background: #c93668;
+    transform: scale(1.04);
+}
+
+#noBtn {
+    background: #eeeeee;
+    color: #555;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #999;
+    font-size: 13px;
+}
+
+/* DATE PLANNER */
+
+#datePlanner {
+    text-align: left;
+}
+
+#datePlanner .heart,
+#datePlanner h1,
+#datePlanner h2,
+#datePlanner .message {
+    text-align: center;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    color: #a83e69;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #f1c3d3;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 15px;
+    background: #fff9fb;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #e75480;
+    box-shadow: 0 0 0 3px rgba(231,84,128,0.1);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* CONFIRMATION */
+
+.date-card {
+    background: #fff1f6;
+    padding: 22px;
+    border-radius: 15px;
+    text-align: left;
+    color: #8f3e62;
+    line-height: 2.2;
+    overflow-wrap: anywhere;
+}
+
+#noteRow {
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 20px;
+    }
+
+    h1 {
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 19px;
+    }
+
+    button {
+        padding: 13px 23px;
+    }
+}

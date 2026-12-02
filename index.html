@@ -1,0 +1,188 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Question ❤️</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <main class="container">
+
+        <!-- INVITATION SCREEN -->
+        <section id="invitation">
+
+            <div class="heart">💗</div>
+
+            <h1>Hey, Beautiful!</h1>
+
+            <p class="message">
+                I have something special to ask you...
+            </p>
+
+            <h2>Would you go on a date with me? 🥹</h2>
+
+            <div class="buttons">
+
+                <button id="yesBtn">
+                    YES! ❤️
+                </button>
+
+                <button id="noBtn">
+                    NO 🙈
+                </button>
+
+            </div>
+
+            <p class="footer">
+                Choose wisely... 😉
+            </p>
+
+        </section>
+
+
+        <!-- DATE PLANNER SCREEN -->
+        <section id="datePlanner" class="hidden">
+
+            <div class="heart">🥹💗</div>
+
+            <h1>YAYYYYY!</h1>
+
+            <p class="message">
+                I knew you'd say yes!
+            </p>
+
+            <h2>Let's plan our date ✨</h2>
+
+            <form id="dateForm">
+
+                <div class="form-group">
+
+                    <label for="date">
+                        When are you free?
+                    </label>
+
+                    <input
+                        type="date"
+                        id="date"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="time">
+                        What time works for you?
+                    </label>
+
+                    <input
+                        type="time"
+                        id="time"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="location">
+                        Where should we meet?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="location"
+                        placeholder="Suggest a place..."
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="note">
+                        Anything else you'd like to add? 💌
+                    </label>
+
+                    <textarea
+                        id="note"
+                        placeholder="A little message for me..."
+                        rows="3"
+                    ></textarea>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="submit-btn"
+                >
+                    Send my proposal ❤️
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- CONFIRMATION SCREEN -->
+        <section id="confirmation" class="hidden">
+
+            <div class="heart">💖</div>
+
+            <h1>It's a Date!</h1>
+
+            <p class="message">
+                We have a date proposal!
+                Here's what you suggested:
+            </p>
+
+            <div class="date-card">
+
+                <p>
+                    📅 <strong>Date:</strong>
+                    <span id="showDate"></span>
+                </p>
+
+                <p>
+                    ⏰ <strong>Time:</strong>
+                    <span id="showTime"></span>
+                </p>
+
+                <p>
+                    📍 <strong>Location:</strong>
+                    <span id="showLocation"></span>
+                </p>
+
+                <p id="noteRow" class="hidden">
+                    💌 <strong>Message:</strong>
+                    <span id="showNote"></span>
+                </p>
+
+            </div>
+
+            <p class="footer">
+                Can't wait to see you! ❤️
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="./js/script.js"></script>
+
+</body>
+
+</html>
