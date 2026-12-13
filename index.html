@@ -1,188 +1,44 @@
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>A Little Question ❤️</title>
-
-    <link rel="stylesheet" href="css/style.css">
-</head>
-
-<body>
-
-    <main class="container">
-
-        <!-- INVITATION SCREEN -->
-        <section id="invitation">
-
-            <div class="heart">💗</div>
-
-            <h1>Hey, Beautiful!</h1>
-
-            <p class="message">
-                I have something special to ask you...
-            </p>
-
-            <h2>Would you go on a date with me? 🥹</h2>
-
-            <div class="buttons">
-
-                <button id="yesBtn">
-                    YES! ❤️
-                </button>
-
-                <button id="noBtn">
-                    NO 🙈
-                </button>
-
-            </div>
-
-            <p class="footer">
-                Choose wisely... 😉
-            </p>
-
-        </section>
-
-
-        <!-- DATE PLANNER SCREEN -->
-        <section id="datePlanner" class="hidden">
-
-            <div class="heart">🥹💗</div>
-
-            <h1>YAYYYYY!</h1>
-
-            <p class="message">
-                I knew you'd say yes!
-            </p>
-
-            <h2>Let's plan our date ✨</h2>
-
-            <form id="dateForm">
-
-                <div class="form-group">
-
-                    <label for="date">
-                        When are you free?
-                    </label>
-
-                    <input
-                        type="date"
-                        id="date"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="time">
-                        What time works for you?
-                    </label>
-
-                    <input
-                        type="time"
-                        id="time"
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="location">
-                        Where should we meet?
-                    </label>
-
-                    <input
-                        type="text"
-                        id="location"
-                        placeholder="Suggest a place..."
-                        required
-                    >
-
-                </div>
-
-
-                <div class="form-group">
-
-                    <label for="note">
-                        Anything else you'd like to add? 💌
-                    </label>
-
-                    <textarea
-                        id="note"
-                        placeholder="A little message for me..."
-                        rows="3"
-                    ></textarea>
-
-                </div>
-
-
-                <button
-                    type="submit"
-                    class="submit-btn"
-                >
-                    Send my proposal ❤️
-                </button>
-
-            </form>
-
-        </section>
-
-
-        <!-- CONFIRMATION SCREEN -->
-        <section id="confirmation" class="hidden">
-
-            <div class="heart">💖</div>
-
-            <h1>It's a Date!</h1>
-
-            <p class="message">
-                We have a date proposal!
-                Here's what you suggested:
-            </p>
-
-            <div class="date-card">
-
-                <p>
-                    📅 <strong>Date:</strong>
-                    <span id="showDate"></span>
-                </p>
-
-                <p>
-                    ⏰ <strong>Time:</strong>
-                    <span id="showTime"></span>
-                </p>
-
-                <p>
-                    📍 <strong>Location:</strong>
-                    <span id="showLocation"></span>
-                </p>
-
-                <p id="noteRow" class="hidden">
-                    💌 <strong>Message:</strong>
-                    <span id="showNote"></span>
-                </p>
-
-            </div>
-
-            <p class="footer">
-                Can't wait to see you! ❤️
-            </p>
-
-        </section>
-
-    </main>
-
-
-    <!-- JAVASCRIPT -->
-    <script src="./js/script.js"></script>
-
-</body>
-
-</html>
+<!-- 1. CREATOR SCREEN (Shown when URL has NO parameters) -->
+<div id="creator-screen" style="display: none;">
+  <h1>Create a Date Invite 💌</h1>
+  <form id="create-form">
+    <input type="text" id="in-name" placeholder="Their Name (e.g., Beautiful)" required />
+    <input type="date" id="in-date" required />
+    <input type="time" id="in-time" required />
+    <input type="text" id="in-loc" placeholder="Where should we meet?" required />
+    <textarea id="in-msg" placeholder="Write a sweet message..."></textarea>
+    <button type="submit">Generate Shareable Link 🔗</button>
+  </form>
+
+  <!-- Share Box (Appears after generating) -->
+  <div id="share-box" style="display: none;">
+    <p>Link copied! Send this to them:</p>
+    <input type="text" id="generated-url" readonly />
+    <button type="button" id="copy-btn">Copy Link</button>
+    <a id="whatsapp-share" target="_blank">Share via WhatsApp 💬</a>
+  </div>
+</div>
+
+<!-- 2. RECIPIENT SCREEN (Shown when URL HAS parameters) -->
+<div id="recipient-screen" style="display: none;">
+  <div id="ask-step">
+    <h1>Hey, <span id="out-name">Beautiful</span>! 💗</h1>
+    <p>I have something special to ask you...</p>
+    <h2>Would you go on a date with me? 🥹</h2>
+    <button id="yes-btn">YES! ❤️</button>
+    <button id="no-btn">NO 🙈</button>
+  </div>
+
+  <!-- 3. CONFIRMATION CARD (Shown after clicking YES!) -->
+  <div id="yes-step" style="display: none;">
+    <h1>YAYYYYY! It's a Date! 💖</h1>
+    <p>Here are the details:</p>
+    <ul>
+      <li>📅 <strong>Date:</strong> <span id="out-date"></span></li>
+      <li>⏰ <strong>Time:</strong> <span id="out-time"></span></li>
+      <li>📍 <strong>Location:</strong> <span id="out-loc"></span></li>
+      <li>💌 <strong>Message:</strong> <span id="out-msg"></span></li>
+    </ul>
+    <p>Take a screenshot and send it back to me! 📸</p>
+  </div>
+</div>
