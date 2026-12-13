@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 1. RECIPIENT MODE (URL has date & location)
   // ==========================================
   if (params.has("date") && params.has("loc")) {
+    creatorScreen.style.display = "none";
     recipientScreen.style.display = "block";
 
     // Populate invite details from URL
