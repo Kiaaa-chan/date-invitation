@@ -1,44 +1,60 @@
-<!-- 1. CREATOR SCREEN (Shown when URL has NO parameters) -->
-<div id="creator-screen" style="display: none;">
-  <h1>Create a Date Invite 💌</h1>
-  <form id="create-form">
-    <input type="text" id="in-name" placeholder="Their Name (e.g., Beautiful)" required />
-    <input type="date" id="in-date" required />
-    <input type="time" id="in-time" required />
-    <input type="text" id="in-loc" placeholder="Where should we meet?" required />
-    <textarea id="in-msg" placeholder="Write a sweet message..."></textarea>
-    <button type="submit">Generate Shareable Link 🔗</button>
-  </form>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create a Date Invite 💌</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
 
-  <!-- Share Box (Appears after generating) -->
-  <div id="share-box" style="display: none;">
-    <p>Link copied! Send this to them:</p>
-    <input type="text" id="generated-url" readonly />
-    <button type="button" id="copy-btn">Copy Link</button>
-    <a id="whatsapp-share" target="_blank">Share via WhatsApp 💬</a>
-  </div>
-</div>
+  <!-- 1. CREATOR SCREEN (Shown when URL has NO parameters) -->
+  <div id="creator-screen" style="display: none;">
+    <h1>Create a Date Invite 💌</h1>
+    <p>Fill in the details below to generate a custom link for your crush.</p>
+    <form id="create-form">
+      <input type="text" id="in-name" placeholder="Their Name (e.g., Beautiful)" required />
+      <input type="date" id="in-date" required />
+      <input type="time" id="in-time" required />
+      <input type="text" id="in-loc" placeholder="Where should we meet?" required />
+      <textarea id="in-msg" placeholder="Write a sweet message..."></textarea>
+      <button type="submit">Generate Shareable Link 🔗</button>
+    </form>
 
-<!-- 2. RECIPIENT SCREEN (Shown when URL HAS parameters) -->
-<div id="recipient-screen" style="display: none;">
-  <div id="ask-step">
-    <h1>Hey, <span id="out-name">Beautiful</span>! 💗</h1>
-    <p>I have something special to ask you...</p>
-    <h2>Would you go on a date with me? 🥹</h2>
-    <button id="yes-btn">YES! ❤️</button>
-    <button id="no-btn">NO 🙈</button>
+    <!-- Share Box (Appears after generating) -->
+    <div id="share-box" style="display: none;">
+      <p>Link copied! Send this to them:</p>
+      <input type="text" id="generated-url" readonly />
+      <button type="button" id="copy-btn">Copy Link</button>
+      <br />
+      <a id="whatsapp-share" target="_blank">Share via WhatsApp 💬</a>
+    </div>
   </div>
 
-  <!-- 3. CONFIRMATION CARD (Shown after clicking YES!) -->
-  <div id="yes-step" style="display: none;">
-    <h1>YAYYYYY! It's a Date! 💖</h1>
-    <p>Here are the details:</p>
-    <ul>
-      <li>📅 <strong>Date:</strong> <span id="out-date"></span></li>
-      <li>⏰ <strong>Time:</strong> <span id="out-time"></span></li>
-      <li>📍 <strong>Location:</strong> <span id="out-loc"></span></li>
-      <li>💌 <strong>Message:</strong> <span id="out-msg"></span></li>
-    </ul>
-    <p>Take a screenshot and send it back to me! 📸</p>
+  <!-- 2. RECIPIENT SCREEN (Shown when URL HAS parameters) -->
+  <div id="recipient-screen" style="display: none;">
+    <div id="ask-step">
+      <h1>Hey, <span id="out-name">Beautiful</span>! 💗</h1>
+      <p>I have something special to ask you...</p>
+      <h2>Would you go on a date with me? 🥹</h2>
+      <button id="yes-btn">YES! ❤️</button>
+      <button id="no-btn">NO 🙈</button>
+    </div>
+
+    <!-- 3. CONFIRMATION CARD (Shown after clicking YES!) -->
+    <div id="yes-step" style="display: none;">
+      <h1>YAYYYYY! It's a Date! 💖</h1>
+      <p>Here are the details:</p>
+      <ul>
+        <li>📅 <strong>Date:</strong> <span id="out-date"></span></li>
+        <li>⏰ <strong>Time:</strong> <span id="out-time"></span></li>
+        <li>📍 <strong>Location:</strong> <span id="out-loc"></span></li>
+        <li>💌 <strong>Message:</strong> <span id="out-msg"></span></li>
+      </ul>
+      <p>Take a screenshot and send it back to me! 📸</p>
+    </div>
   </div>
-</div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
